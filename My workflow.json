@@ -1,0 +1,345 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -576,
+        -128
+      ],
+      "id": "d1a13a17-f979-43b4-8911-cfa3b551dd9f",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1XkvhtklbuRG1EGM6LWVHklKexzYCAOnJtc1U9VTdXYM",
+          "mode": "list",
+          "cachedResultName": "Client Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XkvhtklbuRG1EGM6LWVHklKexzYCAOnJtc1U9VTdXYM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XkvhtklbuRG1EGM6LWVHklKexzYCAOnJtc1U9VTdXYM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -368,
+        -128
+      ],
+      "id": "8f5f08b8-8399-4c2a-a21f-aad783daa275",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "arEaTzunT8MPHNZ3",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a492ce89-ea12-4094-8530-38374ba3a211",
+              "leftValue": "={{ $json.Business }}",
+              "rightValue": "waiting",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -160,
+        -128
+      ],
+      "id": "16ec2155-4ad2-43e2-bcc2-aa0ed8a19889",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "={{ $json.title }} Unlock 80-90% Growth with a 90-Day Meta Ads Strategy",
+        "message": "=Hi {{ $json.title }} , I’ve been following the work you're doing at{{ $json.title }} and am genuinely impressed by your  specific product or service and recent achievement. It's clear you've built a strong foundation. Now, imagine taking that momentum and scaling it exponentially by placing your brand directly in front of your ideal customer—the one currently scrolling on Facebook and Instagram. That's where a precision-engineered Meta Ads strategy comes in. Our Three-Pillar Growth Strategy We don't just \"boost posts.\" We build an integrated, full-funnel system designed to deliver predictable and sustainable revenue. Here is a snapshot of the strategy we implement: Precision Targeting & Awareness: We leverage advanced Lookalike Audiences and interest clusters to find people who look exactly like your best existing customers. Goal: Efficiently introduce your brand to thousands of highly qualified potential leads. Creative Optimization & Conversion: Our focus shifts from views to results. We rapidly test different ad creatives (videos, carousels, testimonials) to identify the messaging that drives the highest click-through rates and lowest acquisition costs. Goal: Turn engaged prospects into first-time buyers or qualified leads. Retention & Lifecycle Value: The most profitable customer is a repeat customer. We use strategic retargeting ads to bring back visitors who left their cart or abandoned a sign-up, and create loyalty campaigns that turn one-time buyers into lifelong fans. Goal: Maximize the lifetime value (LTV) of every customer you acquire. Quick Tips: How to Accelerate Your Growth Based on my experience running profitable campaigns in your business, here are three immediate tips that can boost the effectiveness of your Meta presence: Prioritize Reels/Video: Meta heavily rewards short-form, high-quality video content. Ad creatives leveraging this format almost always outperform static images in the initial awareness stage. Utilize Customer Data: Ensure your Pixel is installed and constantly feeding data. The smarter the algorithm gets, the better your results. Always Run Retargeting: A retargeting campaign should account for 10-20% of your budget, acting as the safety net that ensures warm leads don’t fall through the cracks. Limited-Time Partnership Offer To prove the immediate impact of this strategy, I’m offering new clients a 20% discount on the entire campaign setup fee when you sign on before the end of October 2025. This is a limited-time opportunity to get a complete, performance-driven funnel built and launched by our team at a significant cost reduction. Are you open to a brief 15-minute call this week to review your current goals and see a tailored 90-day projection? I look forward to discussing how we can turn your business growth from gradual to explosive. Best regards, Abida Social Media Marketer Contact: +92 3267433775 ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        544,
+        -160
+      ],
+      "id": "33470fdd-7b11-4aea-b4ca-efac3f56db10",
+      "name": "Send a message",
+      "webhookId": "313e8ec0-4306-4e96-a8f4-28090f33156a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4J6AyAqeK7GQUtj4",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "={{ $json.title }} Unlock 80-90% Growth with a 90-Day Meta Ads Strategy\n",
+        "message": "=Hi {{ $json.title }}, I’ve been following the work you're doing at {{ $json.title }}and am genuinely impressed by your  specific product or service and recent achievement. It's clear you've built a strong foundation. Now, imagine taking that momentum and scaling it exponentially by placing your brand directly in front of your ideal customer—the one currently scrolling on Facebook and Instagram. That's where a precision-engineered Meta Ads strategy comes in. Our Three-Pillar Growth Strategy We don't just \"boost posts.\" We build an integrated, full-funnel system designed to deliver predictable and sustainable revenue. Here is a snapshot of the strategy we implement: Precision Targeting & Awareness: We leverage advanced Lookalike Audiences and interest clusters to find people who look exactly like your best existing customers. Goal: Efficiently introduce your brand to thousands of highly qualified potential leads. Creative Optimization & Conversion: Our focus shifts from views to results. We rapidly test different ad creatives (videos, carousels, testimonials) to identify the messaging that drives the highest click-through rates and lowest acquisition costs. Goal: Turn engaged prospects into first-time buyers or qualified leads. Retention & Lifecycle Value: The most profitable customer is a repeat customer. We use strategic retargeting ads to bring back visitors who left their cart or abandoned a sign-up, and create loyalty campaigns that turn one-time buyers into lifelong fans. Goal: Maximize the lifetime value (LTV) of every customer you acquire. Quick Tips: How to Accelerate Your Growth Based on my experience running profitable campaigns in your business, here are three immediate tips that can boost the effectiveness of your Meta presence: Prioritize Reels/Video: Meta heavily rewards short-form, high-quality video content. Ad creatives leveraging this format almost always outperform static images in the initial awareness stage. Utilize Customer Data: Ensure your Pixel is installed and constantly feeding data. The smarter the algorithm gets, the better your results. Always Run Retargeting: A retargeting campaign should account for 10-20% of your budget, acting as the safety net that ensures warm leads don’t fall through the cracks. Limited-Time Partnership Offer To prove the immediate impact of this strategy, I’m offering new clients a 20% discount on the entire campaign setup fee when you sign on before the end of October 2025. This is a limited-time opportunity to get a complete, performance-driven funnel built and launched by our team at a significant cost reduction. Are you open to a brief 15-minute call this week to review your current goals and see a tailored 90-day projection? I look forward to discussing how we can turn your business growth from gradual to explosive. Best regards, Abida Social Media Marketer Contact: +92 3267433775 ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        528,
+        0
+      ],
+      "id": "b25092ed-1556-4649-9d52-f8ca163f7beb",
+      "name": "Send a message1",
+      "webhookId": "e425ce43-8c34-4b7d-9672-c374337750ba",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4J6AyAqeK7GQUtj4",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Business }}",
+                    "rightValue": "own",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "9fc112b5-79b5-4f86-82a9-9c65b03b8612"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "67560140-9e44-4521-b1e7-57382aa5346a",
+                    "leftValue": "={{ $json.Business }}",
+                    "rightValue": "local",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3bd7df08-996a-4439-9e98-1497a71594b2",
+                    "leftValue": "={{ $json.Business }}",
+                    "rightValue": "both",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "15568177-f94d-4124-8a92-53517ee2b0f8",
+                    "leftValue": "=",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        48,
+        -128
+      ],
+      "id": "7df4860b-3b7a-4153-b277-f94b3153ca4e",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "vua36226@gmail.com",
+        "subject": "Check remaining list of 2 records",
+        "message": "=SEnd email to all, except these 2:  {{ $json.Email }}{{ $json.Business }}{{ $json.title }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        368,
+        112
+      ],
+      "id": "18edda5b-d1d7-4c25-bd1f-78fe741ea431",
+      "name": "Send a message2",
+      "webhookId": "132f5b07-dc64-47ff-8598-710ac3dd791e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4J6AyAqeK7GQUtj4",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "84623f45-8eec-4b73-b658-d9be67ab7b36",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ea19035042645c1c26c4a6342183203c1eea68b6980fb17b026246a067892b82"
+  },
+  "id": "TaWizKtjj2xv9OFR",
+  "tags": []
+}
